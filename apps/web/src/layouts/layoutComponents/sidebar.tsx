@@ -29,7 +29,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
           <div className="flex items-center gap-2 font-semibold">
             <Store className="size-5" />
-            Unleash POS
+             POS System
           </div>
           <Button
             variant="ghost"
