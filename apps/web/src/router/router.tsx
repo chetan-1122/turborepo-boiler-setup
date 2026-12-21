@@ -1,4 +1,5 @@
 import { lazy } from "react";
+import { Route, Routes } from "react-router";
 
 import { AppLayout } from "@/layouts/app-layout";
 
@@ -9,33 +10,17 @@ const CustomersPage = lazy(() => import("@/pages/customers"));
 const SettingsPage = lazy(() => import("@/pages/settings"));
 const NotFoundPage = lazy(() => import("@/pages/not-found"));
 
-export const AppRoutes = [
-  {
-    path: "/",
-    element: <AppLayout />,
-  },
-  {
-    path: "/dashboard",
-    element: <DashboardPage />,
-  },
-  {
-    path: "/orders",
-    element: <OrdersPage />,
-  },
-  {
-    path: "/products",
-    element: <ProductsPage />,
-  },
-  {
-    path: "/customers",
-    element: <CustomersPage />,
-  },
-  {
-    path: "/settings",
-    element: <SettingsPage />,
-  },
-  {
-    path: "*",
-    element: <NotFoundPage />,
-  },
-];
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<AppLayout />}>
+        <Route index element={<DashboardPage />} />
+        <Route path="orders" element={<OrdersPage />} />
+        <Route path="products" element={<ProductsPage />} />
+        <Route path="customers" element={<CustomersPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  );
+}
