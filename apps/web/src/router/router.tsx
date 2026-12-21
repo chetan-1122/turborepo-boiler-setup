@@ -1,4 +1,3 @@
-import { createBrowserRouter } from "react-router";
 import { lazy } from "react";
 
 import { AppLayout } from "@/layouts/app-layout";
@@ -10,35 +9,33 @@ const CustomersPage = lazy(() => import("@/pages/customers"));
 const SettingsPage = lazy(() => import("@/pages/settings"));
 const NotFoundPage = lazy(() => import("@/pages/not-found"));
 
-export const router = createBrowserRouter([
+export const AppRoutes = [
   {
     path: "/",
     element: <AppLayout />,
-    children: [
-      {
-        index: true,
-        element: <DashboardPage />,
-      },
-      {
-        path: "orders",
-        element: <OrdersPage />,
-      },
-      {
-        path: "products",
-        element: <ProductsPage />,
-      },
-      {
-        path: "customers",
-        element: <CustomersPage />,
-      },
-      {
-        path: "settings",
-        element: <SettingsPage />,
-      },
-      {
-        path: "*",
-        element: <NotFoundPage />,
-      },
-    ],
   },
-]);
+  {
+    path: "/dashboard",
+    element: <DashboardPage />,
+  },
+  {
+    path: "/orders",
+    element: <OrdersPage />,
+  },
+  {
+    path: "/products",
+    element: <ProductsPage />,
+  },
+  {
+    path: "/customers",
+    element: <CustomersPage />,
+  },
+  {
+    path: "/settings",
+    element: <SettingsPage />,
+  },
+  {
+    path: "*",
+    element: <NotFoundPage />,
+  },
+];
